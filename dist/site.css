@@ -173,3 +173,10 @@ dialog.scope{--edge:clamp(18px,4vw,36px);width:min(800px,94vw);max-width:800px;m
 #prices .pilot p{margin:24px 0 40px}
 #prices .pilot .btn:hover{color:var(--ink)}
 @media(min-width:700px){#prices .pilot .btn{margin-bottom:40px}}
+
+footer nav{flex-wrap:wrap}
+footer nav button{min-height:44px}
+#legal .package strong{margin:0}
+#legal .scope-body{overflow-wrap:anywhere}
+#legal .scope-body a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#598314}
+#legal .scope-body a:hover{background:var(--accent)}

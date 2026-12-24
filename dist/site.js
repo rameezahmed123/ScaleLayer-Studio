@@ -34,7 +34,7 @@ answers('#questions',[
 $('#steps').innerHTML=[['Share your brief','Send the campaign goal, assets and deadline.'],['Agree on scope','Confirm deliverables, price and review points.'],['Review the build','Check the design and staging link, then send consolidated feedback.'],['Deliver to your client','Approve the final checks and present the work under your brand.']].map(([t,d],i)=>`<article><b>0${i+1}</b><h3 class="h5">${t}</h3><p>${d}</p></article>`).join('')
 all('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i))
 all('li:not(.scope li)').forEach(e=>e.insertAdjacentHTML('afterbegin',icon('Check',18)))
-const dialog=$('#title').closest('dialog'),menu=$('#menu')
+const menu=$('#menu')
 const calendar=$('#calendar'), waiting=$('#waiting')
 const eventURL=new URL(calendlyURL)
 eventURL.searchParams.set('embed_domain',location.hostname)
@@ -52,12 +52,6 @@ window.addEventListener('message',e=>{
  calendar.removeAttribute('aria-hidden')
 })
 calendar.src=eventURL.href
-$('#privacy').onclick=()=>{
- $('#title').textContent='Your privacy'
- $('#message').textContent=calendlyURL?'Calendly provides the scheduling calendar and processes the details you enter when booking.':'This page does not collect project details. Online booking is not yet available.'
- dialog.showModal()
-}
-$('#close').onclick=()=>dialog.close()
 function toggle(open){menu.setAttribute('aria-expanded',open);$('#links').classList.toggle('open',open);menu.innerHTML=icon(open?'X':'Menu')}
 menu.onclick=()=>toggle(!$('#links').classList.contains('open'))
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('#menu'))toggle(false)})
@@ -103,7 +97,7 @@ all('[data-src],[data-demo]').forEach(btn=>btn.onclick=()=>{
 })
 $('#viewer .row button').onclick=()=>viewer.close()
 
-all('.scope-link').forEach(link=>{
+all('.scope-link, #legal-open').forEach(link=>{
  const modal=document.getElementById(link.getAttribute('aria-controls'))
  const content=modal.querySelector('.scope-body')
  link.addEventListener('click',event=>{
@@ -115,7 +109,8 @@ all('.scope-link').forEach(link=>{
  let outside=false
  modal.onpointerdown=e=>{outside=e.target===modal}
  modal.onclick=e=>{if(outside && e.target===modal)modal.close()}
- modal.querySelector('.btn').onclick=()=>{
+ const bookingLink=modal.querySelector('.btn')
+ if(bookingLink)bookingLink.onclick=()=>{
    modal.close()
    $('#booking').focus({preventScroll:true})
  }
