@@ -10,7 +10,7 @@ cards('#benefits',[
 ['ShieldCheck','Your name on the work','I stay behind the scenes. You decide who sees the drafts and when the client gets involved.'],
 ['MousePointerClick','One point of contact','I design and build your Shopify landing page or WordPress site myself. You send feedback directly to me, from the first mockup to the final build.'],
 ['PencilRuler','AI-assisted, human-reviewed','I use AI to speed up drafts and repetitive tasks. I check the layout, branding and interactions before handoff.']])
-$('#prices').insertAdjacentHTML('afterbegin',[
+$('#prices').insertAdjacentHTML('beforeend',[
 ['shopify','Shopify landing page','$200','I use AI to draft headlines, then match the page to your ad and offer.',['One campaign landing page','Ad-to-page message matching','Mobile-first layout and clear CTAs','Shopify build and device checks'],'Plan a Shopify page'],
 ["ghl-page", "GoHighLevel landing page", "$200", "Conversion-focused landing pages designed and built directly within your agency's GoHighLevel account.", ["One campaign landing page", "Custom design and GoHighLevel build", "Mobile-first responsive layout", "Lead capture form integration", "Testing and white-label handoff"], "Plan a GoHighLevel page"],
 ['wordpress','WordPress website','$300','I use AI to outline each page, then build a site your client can edit.',['Five responsive pages','Custom design and WordPress build','Navigation and inquiry form','Content setup and handoff'],'Plan a WordPress site'],
