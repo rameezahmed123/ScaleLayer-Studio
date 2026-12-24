@@ -30,7 +30,7 @@ em{font-style:normal;color:var(--accent)}p{color:var(--muted);margin-top:var(--s
 .tiles article{border:1px solid var(--line);padding:var(--pad);border-radius:var(--r-lg);box-shadow:var(--shadow1)}
 .badge,#steps b{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-md);background:var(--background-secondary);margin-bottom:var(--s24)}
 #benefits article{background:var(--surface-dark);border-color:var(--border-dark)}#benefits .badge{background:var(--ink);color:var(--accent)}
-.blueprint,.feature,.pilot .row,dialog{border-radius:var(--r-xl);overflow:hidden}#solution .blueprint img{width:100%;height:auto}
+.blueprint,.feature,dialog{border-radius:var(--r-xl);overflow:hidden}#solution .blueprint img{width:100%;height:auto}
 ul{padding:0;list-style:none;margin:var(--s24) 0}li{margin:var(--s12) 0;align-items:flex-start}li svg{margin-top:4px;background:var(--accent);border-radius:50%;padding:2px}
 .textlink:hover{color:var(--ink);text-decoration:underline}
 #prices article{display:flex;flex-direction:column;padding:0;overflow:hidden}
@@ -42,7 +42,7 @@ details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px s
 summary{list-style:none;padding-block:var(--s24);font-weight:600;cursor:pointer}summary::-webkit-details-marker{display:none}summary svg{transition:transform var(--standard)}details[open] svg{transform:rotate(45deg)}details p{margin:0 0 24px;animation:enter var(--standard)}
 .feature{margin-top:var(--s40)}.feature img{width:100%}.feature .row{padding:var(--pad)}.feature p,footer p{margin-top:var(--s8)}
 #steps{grid-template-columns:repeat(4,1fr)}#steps b{background:var(--ink);color:var(--accent)}#steps article{border-top:1px solid var(--line);padding-top:24px}
-#services{padding-bottom:var(--gap)}.pilot{padding-top:0}.pilot .row{padding:var(--s64);background:var(--accent);gap:var(--s40)}.pilot p{max-width:630px;color:var(--ink)}
+.pilot p{max-width:630px;color:var(--ink)}
 
 #contact [hidden]{display:none}
 #contact .split{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
@@ -58,8 +58,8 @@ footer{border-top:1px solid var(--border-dark);padding-block:var(--s48)}footer s
 dialog{max-width:min(92%,480px);border:0;padding:var(--pad);box-shadow:var(--shadow3)}dialog::backdrop{background:#141414cc}#close{float:right;width:44px}dialog [hidden]{display:none}
 @keyframes enter{from{transform:translateY(8px);opacity:0}}
 @media(max-width:1199px){.split{gap:40px}nav{gap:20px}.hero .btn{padding-inline:16px}.trust span+span{padding-left:2%}.tiles article,#prices article>div:last-child{padding:24px}.hero p{max-width:94%}}
-@media(max-width:991px){#menu{display:grid;place-items:center;width:44px}header .btn{margin-left:auto}#links{display:none}#links.open{display:grid;position:absolute;inset:100% 0 auto;background:var(--surface-dark);padding:16px 5%;gap:4px}.hero .split,.split,.tiles{grid-template-columns:1fr}.hero .split{gap:24px}.hero h1{font-size:clamp(42px,8vw,64px)}.stack{max-width:480px;width:100%;margin:auto}.trust,#steps{display:grid;grid-template-columns:1fr 1fr;gap:24px}.trust span+span{padding:0;border:0}.blueprint{order:2}.pilot .row,footer .row{align-items:start;flex-direction:column}.pilot .row{padding:32px}}
-@media(max-width:767px){.logo{width:144px}header .btn{display:none}.trust{font-size:13px;gap:16px}.trust span{gap:8px}.hero h1{font-size:clamp(32px,9.6vw,48px)}.hero .eyebrow{font-size:11px;letter-spacing:.06em}.hero .actions .btn{width:100%}#steps{grid-template-columns:1fr}.feature .row{align-items:start;flex-direction:column;gap:24px}footer nav{flex-wrap:wrap;gap:16px}.pilot .row{padding:24px}.btn{padding-inline:16px}.stack{max-width:360px}.hero .split{padding-bottom:16px}}
+@media(max-width:991px){#menu{display:grid;place-items:center;width:44px}header .btn{margin-left:auto}#links{display:none}#links.open{display:grid;position:absolute;inset:100% 0 auto;background:var(--surface-dark);padding:16px 5%;gap:4px}.hero .split,.split,.tiles{grid-template-columns:1fr}.hero .split{gap:24px}.hero h1{font-size:clamp(42px,8vw,64px)}.stack{max-width:480px;width:100%;margin:auto}.trust,#steps{display:grid;grid-template-columns:1fr 1fr;gap:24px}.trust span+span{padding:0;border:0}.blueprint{order:2}footer .row{align-items:start;flex-direction:column}}
+@media(max-width:767px){.logo{width:144px}header .btn{display:none}.trust{font-size:13px;gap:16px}.trust span{gap:8px}.hero h1{font-size:clamp(32px,9.6vw,48px)}.hero .eyebrow{font-size:11px;letter-spacing:.06em}.hero .actions .btn{width:100%}#steps{grid-template-columns:1fr}.feature .row{align-items:start;flex-direction:column;gap:24px}footer nav{flex-wrap:wrap;gap:16px}.btn{padding-inline:16px}.stack{max-width:360px}.hero .split{padding-bottom:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .filters{display:flex;flex-wrap:wrap;gap:var(--s8);margin:var(--s32) 0 var(--s24)}
 .filters button{padding:0 var(--s24);border:1px solid var(--line);border-radius:var(--r-pill);font-weight:600;font-size:var(--body-small-size)}
@@ -151,3 +151,25 @@ dialog.scope{--edge:clamp(18px,4vw,36px);width:min(800px,94vw);max-width:800px;m
  .scope th,.scope td{padding:10px 6px;font-size:14px}
  .scope .btn{padding-inline:10px;white-space:normal}
 }
+
+#prices .btn{white-space:normal;text-align:center;height:auto;min-height:52px;padding-block:5px}
+#prices article{min-width:0}
+.scope ol{padding-left:22px}
+.scope td,.scope th{overflow-wrap:anywhere}
+@media(min-width:700px){
+ #prices{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+}
+@media(min-width:1024px){
+ #prices{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+}
+
+#prices .pilot{background:var(--accent);color:var(--ink);border-color:var(--accent);container-type:inline-size}
+.pilot-top{display:flex;align-items:center;justify-content:space-between}
+.pilot-top .eyebrow{margin:0}
+.pilot-price{font:800 clamp(4rem,24cqw,6rem)/1 var(--head);letter-spacing:-.07em;margin:clamp(32px,16cqw,70px) 0 32px;padding-bottom:32px;border-bottom:1px solid #14141445}
+.pilot-price span{font:600 1rem var(--body);letter-spacing:0}
+.pilot h3{font:800 clamp(2rem,12cqw,3.25rem)/1.09 var(--head);letter-spacing:var(--tight)}
+#prices .pilot p{margin:24px 0 40px}
+#prices .pilot .btn:hover{color:var(--ink)}
+@media(min-width:700px){#prices .pilot .btn{margin-bottom:40px}}
